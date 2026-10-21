@@ -92,7 +92,7 @@ export function ResumeGenerator({ compact = false }: { compact?: boolean }) {
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-brand">
               Currículo em PDF
             </p>
-            <h2 className="mt-4 font-heading text-6xl uppercase leading-none sm:text-8xl">
+            <h2 className="mt-4 font-heading text-5xl uppercase leading-none sm:text-8xl">
               Um currículo A4, gerado dinamicamente.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">

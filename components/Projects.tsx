@@ -40,7 +40,7 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
       viewport={{ once: true }}
       transition={{ duration: 0.65, delay: index * 0.08 }}
     >
-      <div className="relative min-h-[280px] overflow-hidden bg-[#f8f7f3] lg:min-h-[420px]">
+      <div className="relative min-h-[230px] overflow-hidden bg-[#f8f7f3] sm:min-h-[280px] lg:min-h-[420px]">
         <Image
           src={project.image}
           alt={`Imagem de apresentação do projeto ${project.title}`}
@@ -49,12 +49,12 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
           className={`${project.imageFit === "contain" ? "object-contain" : "object-cover"} transition duration-700 group-hover:scale-105`}
         />
       </div>
-      <div className="flex min-h-[360px] flex-col justify-between p-6 sm:p-9">
+      <div className="flex min-h-[320px] flex-col justify-between p-5 sm:min-h-[360px] sm:p-9">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-brand">
             0{index + 1} / Projeto
           </p>
-          <h3 className="mt-5 font-heading text-6xl uppercase leading-none text-foreground sm:text-7xl">
+          <h3 className="mt-5 font-heading text-5xl uppercase leading-none text-foreground sm:text-7xl">
             {project.title}
           </h3>
           <p className="mt-6 text-base leading-8 text-muted-foreground">
@@ -88,7 +88,7 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
               </div>
             ))}
           </div>
-          <div className="mt-8 flex gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={project.github}
               target="_blank"

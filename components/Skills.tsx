@@ -27,13 +27,13 @@ export function Skills() {
                   return (
                     <div key={skill.name}>
                       <div className="mb-3 flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           <span className="grid h-10 w-10 place-items-center rounded-full bg-background text-brand">
                             <Icon className="h-5 w-5" />
                           </span>
-                          <span className="font-medium">{skill.name}</span>
+                          <span className="text-sm font-medium leading-5 sm:text-base">{skill.name}</span>
                         </div>
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="shrink-0 font-mono text-xs text-muted-foreground">
                           {skill.level}%
                         </span>
                       </div>

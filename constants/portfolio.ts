@@ -34,7 +34,7 @@ export const profile = {
   linkedin:
     "https://www.linkedin.com/in/s%C3%A9rgio-roberto-oliveira-loyola-420b86255/",
   linkedinLabel: "linkedin.com/in/sérgio-roberto-oliveira-loyola-420b86255",
-  image: "/assets/profile-sergio.jpeg",
+  image: "/assets/perfil_sergio.jpeg",
   summary:
     "Estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas, com experiência em suporte técnico, helpdesk presencial e remoto, atendimento ao público e orientação de usuários.",
 };

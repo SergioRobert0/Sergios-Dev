@@ -61,7 +61,7 @@ export function Contact() {
       <div className="grid gap-8 lg:grid-cols-[0.86fr_1.14fr]">
         <Reveal>
           <div className="border border-line bg-card p-6 sm:p-8">
-            <h3 className="font-heading text-6xl uppercase leading-none">
+            <h3 className="font-heading text-5xl uppercase leading-none sm:text-6xl">
               Informações
             </h3>
             <div className="mt-8 grid gap-4">

@@ -19,7 +19,7 @@ export function SectionHeader({
         {eyebrow}
       </p>
       <div className="mt-4 grid gap-6 lg:grid-cols-[0.9fr_1fr] lg:items-end">
-        <h2 className="font-heading text-6xl uppercase leading-[0.88] text-foreground sm:text-7xl lg:text-8xl">
+        <h2 className="font-heading text-5xl uppercase leading-[0.88] text-foreground sm:text-7xl lg:text-8xl">
           {title}
         </h2>
         {description ? (

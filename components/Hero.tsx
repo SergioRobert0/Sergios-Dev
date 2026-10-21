@@ -20,7 +20,7 @@ export function Hero() {
     <section
       id="inicio"
       ref={ref}
-      className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.06fr_0.94fr]"
+      className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-5 pb-16 pt-24 sm:gap-12 sm:px-8 sm:pt-28 lg:grid-cols-[1.06fr_0.94fr]"
     >
       <motion.div
         initial={{ opacity: 0, y: 36 }}
@@ -30,13 +30,13 @@ export function Hero() {
         <p className="font-mono text-xs uppercase tracking-[0.34em] text-brand">
           Portfólio • Currículo
         </p>
-        <h1 className="mt-7 font-heading text-[6.6rem] uppercase leading-[0.82] text-foreground sm:text-[9rem] lg:text-[12rem]">
+        <h1 className="mt-7 font-heading text-[5rem] uppercase leading-[0.82] text-foreground sm:text-[9rem] lg:text-[12rem]">
           Sérgio
           <br />
           Loyola
         </h1>
         <div className="mt-7 border-l-4 border-brand pl-5">
-          <p className="font-mono text-sm uppercase tracking-[0.28em] text-foreground">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground sm:text-sm sm:tracking-[0.28em]">
             {profile.role}
           </p>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">
@@ -78,7 +78,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div
-        className="relative mx-auto w-full max-w-[520px] lg:ml-auto"
+        className="relative mx-auto w-full max-w-[420px] sm:max-w-[520px] lg:ml-auto"
         style={{ y: imageY }}
       >
         <motion.div
