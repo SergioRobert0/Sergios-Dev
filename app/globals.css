@@ -151,3 +151,33 @@
     @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
   }
 }
+
+.resume-screen-preview { position: fixed; left: -10000px; top: 0; width: 794px; pointer-events: none; }
+.resume-print-root { box-sizing: border-box; width: 794px; height: 1123px; overflow: hidden; padding: 45px 43px 40px 45px; background: #fff; color: #17243a; font-family: var(--font-inter), Inter, Arial, sans-serif; font-size: 9.7px; line-height: 1.45; }
+.resume-header h1 { margin: 5px 0 4px; font-size: 29px; line-height: 1.08; font-weight: 700; letter-spacing: -.5px; color: #17243a; }
+.resume-eyebrow { margin: 0; font-size: 10px; font-weight: 700; color: #175da5; }
+.resume-role { margin: 0; font-size: 11px; font-weight: 600; color: #536276; }
+.resume-blue-rule { height: 2px; margin-top: 10px; background: #175da5; }
+.resume-contacts { display: grid; grid-template-columns: .8fr 1.2fr 1.35fr; column-gap: 18px; row-gap: 5px; margin-top: 10px; font-size: 9.5px; color: #536276; }
+.resume-contacts a { color: inherit; text-decoration: none; }
+.resume-columns { display: grid; grid-template-columns: 440px 232px; gap: 28px; margin-top: 21px; }
+.resume-section { margin-bottom: 17px; break-inside: avoid; }
+.resume-section h2 { margin: 0; padding-bottom: 5px; border-bottom: 1px solid #dae4ef; font-size: 11px; line-height: 1.2; font-weight: 700; text-transform: uppercase; color: #175da5; }
+.resume-section-content { padding-top: 9px; color: #536276; }
+.resume-section-content > p { margin: 0; }
+.resume-item { margin-bottom: 12px; break-inside: avoid; }
+.resume-item:last-child { margin-bottom: 0; }
+.resume-item h3 { margin: 0 0 2px; font-size: 10.4px; line-height: 1.3; font-weight: 700; color: #17243a; }
+.resume-item p { margin: 0; }
+.resume-meta { margin-bottom: 3px !important; font-size: 9px; font-weight: 600; color: #536276; }
+.resume-technologies { margin-top: 3px !important; font-size: 9px; font-weight: 600; color: #175da5; }
+.resume-interests { display: grid; gap: 7px; }
+.resume-interests p { margin: 0; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { width: 210mm; height: 297mm; margin: 0 !important; background: #fff !important; }
+  body > *:not(.resume-screen-preview) { display: none !important; }
+  .resume-screen-preview { position: absolute; left: 0; top: 0; width: 210mm; pointer-events: auto; }
+  .resume-print-root { width: 210mm; height: 297mm; padding: 11.9mm 11.4mm 10.6mm 11.9mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .resume-columns { grid-template-columns: 116.4mm 61.4mm; gap: 7.4mm; }
+}

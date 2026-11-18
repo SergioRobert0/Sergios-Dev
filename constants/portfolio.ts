@@ -53,7 +53,7 @@ export const stats: Stat[] = [
   { label: "Áreas de atuação", value: 3 },
   { label: "Experiências", value: 3 },
   { label: "Formações", value: 3 },
-  { label: "Cursos complementares", value: 2 },
+  { label: "Projetos no GitHub", value: 10, suffix: "+" },
 ];
 
 export const projects: Project[] = [
@@ -75,16 +75,39 @@ export const projects: Project[] = [
     title: "LoveInLoop",
     slug: "loveinloop",
     description:
-      "Aplicativo autoral com foco em experiência de uso, ciclos de interação e interface mobile.",
+      "Plataforma web para criar presentes virtuais personalizados com fotos, música, compartilhamento público e fluxo de pagamento.",
     image: "/assets/loveinloopprojeto.png",
     imageFit: "contain",
     images: [
       "/assets/project-loveinloop-mobile.svg",
       "/assets/project-loveinloop-flow.svg",
     ],
-    technologies: ["Flutter", "Hive", "Firebase", "UI/UX"],
+    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Mercado Pago"],
     github: "https://github.com/SergioRobert0",
     demo: "#contato",
+  },
+];
+
+export const resumeProjects = [
+  {
+    title: "ProTech",
+    concept: "App educacional para ensino de lógica de programação com quizzes, gamificação, progresso e recursos Android.",
+    technologies: "Flutter · Dart · BLoC/Cubit · Hive · Firebase · Clean Architecture",
+  },
+  {
+    title: "LoveInLoop",
+    concept: "Plataforma web de presentes virtuais personalizados com mídia, publicação e pagamentos online.",
+    technologies: "Next.js · React · TypeScript · Prisma · PostgreSQL · Supabase · Mercado Pago",
+  },
+  {
+    title: "Conecta Condomínio",
+    concept: "Aplicativo para gestão condominial com perfis de morador e síndico, solicitações, avisos, cache e uso offline.",
+    technologies: "Flutter · Dart · arquitetura em camadas · persistência local · gestão de estado",
+  },
+  {
+    title: "Clínica Médica",
+    concept: "Sistema acadêmico para organização de rotinas e informações de uma clínica, desenvolvido com arquitetura web MVC.",
+    technologies: "Ruby · Ruby on Rails · MVC · banco de dados relacional",
   },
 ];
 

@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 
 import { About } from "@/components/About";
-import { Certificates } from "@/components/Certificates";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -13,13 +12,14 @@ import { Projects } from "@/components/Projects";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
+import type { GitHubRepository } from "@/types/portfolio";
 
 const ResumeGenerator = dynamic(
   () => import("@/components/ResumeGenerator").then((mod) => mod.ResumeGenerator),
   { ssr: false },
 );
 
-export function PortfolioShell() {
+export function PortfolioShell({ repositories }: { repositories: GitHubRepository[] }) {
   return (
     <>
       <LoadingScreen />
@@ -28,13 +28,12 @@ export function PortfolioShell() {
       <main>
         <Hero />
         <About />
-        <Projects />
+        <Projects repositories={repositories} />
         <Timeline />
         <Skills />
         <section id="curriculo" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
           <ResumeGenerator />
         </section>
-        <Certificates />
         <Contact />
       </main>
       <Footer />
