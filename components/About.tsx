@@ -11,30 +11,31 @@ export function About() {
     <section id="sobre" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
       <SectionHeader
         eyebrow="Sobre mim"
-        title="Tecnologia a serviço das pessoas."
-        description="Minha atuação une suporte técnico, atendimento humanizado e formação em desenvolvimento de sistemas."
+        title="Desenvolvimento de ponta a ponta."
+        description="Da interface ao banco de dados, construo e evoluo aplicações com foco em funcionalidades, organização do código e testes."
       />
 
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <div className="border-y border-line py-8">
             <p className="text-2xl leading-10 text-foreground">
-              Sou estudante de Ciência da Computação e técnico em Desenvolvimento
-              de Sistemas, com experiência em suporte técnico, helpdesk presencial
-              e remoto, atendimento ao público e orientação de usuários.
+              Sou desenvolvedor de software em início de carreira, estudante de
+              Ciência da Computação e técnico em Desenvolvimento de Sistemas.
+              Desenvolvo soluções com React, Next.js, TypeScript, Flutter e Dart.
             </p>
           </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div className="grid gap-5 text-lg leading-9 text-muted-foreground">
             <p>
-              Atuo na identificação e resolução de problemas relacionados a
-              computadores, sistemas, equipamentos e periféricos. Também realizo
-              instalação e configuração de programas e dispositivos.
+              Nos meus projetos, trabalhei com APIs, pagamentos, autenticação,
+              bancos de dados relacionais, aplicativos offline e testes.
+              Gosto de transformar necessidades em funcionalidades utilizáveis.
             </p>
             <p>
-              Valorizo uma comunicação clara e um atendimento atento, buscando
-              tornar a tecnologia mais acessível e eficiente para cada usuário.
+              Minha experiência com suporte de TI fortaleceu minha capacidade
+              de investigar problemas, documentar soluções e comunicar decisões
+              técnicas com clareza.
             </p>
           </div>
         </Reveal>

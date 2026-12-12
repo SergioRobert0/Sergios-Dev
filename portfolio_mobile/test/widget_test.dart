@@ -6,6 +6,6 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
 
     expect(find.text('Sérgio Roberto\nLoyola'), findsOneWidget);
-    expect(find.text('Suporte, Helpdesk e Programador'), findsOneWidget);
+    expect(find.text('Desenvolvedor de Software Júnior'), findsOneWidget);
   });
 }

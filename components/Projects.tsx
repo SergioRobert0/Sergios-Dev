@@ -10,8 +10,11 @@ import { profile, projects } from "@/constants/portfolio";
 import type { GitHubRepository } from "@/types/portfolio";
 
 const featuredAliases: Record<string, string[]> = {
-  protech: ["protech", "protechctu"],
-  loveinloop: ["loveinloop", "love-in-loop"],
+  protech: ["protechctu"],
+  loveinloop: ["webloveinloop"],
+  psicogestao: ["psicogestao"],
+  ajudaqui: ["ajudaqui"],
+  "monstros-e-tesouros": ["monstrosetesourosfservice"],
 };
 
 function normalized(value: string) {
@@ -39,7 +42,7 @@ function ProjectCard({ project, index, repository }: { project: (typeof projects
       </div>
       <div className="flex min-h-[320px] flex-col justify-between p-5 sm:min-h-[360px] sm:p-9">
         <div>
-          <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-brand"><span>0{index + 1} / Destaque</span><span className="text-muted-foreground">Projeto autoral</span></div>
+          <div className="flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-brand"><span>{String(index + 1).padStart(2, "0")} / Destaque</span><span className="text-muted-foreground">Projeto em destaque</span></div>
           <h3 className="mt-5 font-heading text-5xl uppercase leading-none text-foreground sm:text-7xl">{project.title}</h3>
           <p className="mt-6 text-base leading-8 text-muted-foreground">{project.description}</p>
         </div>
@@ -47,7 +50,7 @@ function ProjectCard({ project, index, repository }: { project: (typeof projects
           <div className="mt-8 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{tech}</span>)}</div>
           <div className="mt-6 grid grid-cols-2 gap-3">{project.images.map((image, imageIndex) => <div key={image} className="relative aspect-[4/2.7] overflow-hidden border border-line bg-background"><Image src={image} alt={`Imagem ${imageIndex + 1} do projeto ${project.title}`} fill sizes="(max-width: 1024px) 42vw, 16vw" className="object-cover transition duration-500 group-hover:scale-105" /></div>)}</div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={github} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition hover:bg-brand"><GitBranch className="h-4 w-4" />Código</a>
+            {project.privateCode ? <span className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-muted-foreground"><GitBranch className="h-4 w-4" />Repositório privado</span> : github ? <a href={github} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition hover:bg-brand"><GitBranch className="h-4 w-4" />Ver código</a> : <span className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium text-muted-foreground"><GitBranch className="h-4 w-4" />Código não publicado</span>}
             {demo && <a href={demo} target={demo.startsWith("http") ? "_blank" : undefined} rel={demo.startsWith("http") ? "noreferrer" : undefined} className="inline-flex h-11 items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition hover:bg-foreground hover:text-background"><ArrowUpRight className="h-4 w-4" />Ver projeto</a>}
           </div>
         </div>
@@ -82,7 +85,7 @@ export function Projects({ repositories }: { repositories: GitHubRepository[] })
 
   return (
     <section id="projetos" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
-      <SectionHeader eyebrow="Projetos" title="Código que virou produto." description="Projetos principais com contexto de produto, acompanhados pelo meu histórico público de desenvolvimento, estudos e experimentos no GitHub." />
+      <SectionHeader eyebrow="Projetos" title="Soluções construídas na prática." description="Aplicações com interfaces, regras de negócio, persistência, integrações e testes. Os projetos com repositório público oferecem acesso direto ao código-fonte." />
       <div className="grid gap-8">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} repository={featuredRepos[index]} />)}</div>
 
       <div className="mt-20 border-t border-line pt-10 sm:mt-28 sm:pt-14">

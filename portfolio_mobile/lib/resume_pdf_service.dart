@@ -144,7 +144,7 @@ class ResumePdfService {
                 ),
                 pw.SizedBox(height: 3),
                 pw.Text(
-                  'Suporte, Helpdesk e Programador',
+                  'Desenvolvedor de Software Júnior | Web, Mobile e Full Stack',
                   style: const pw.TextStyle(color: accent, fontSize: 11),
                 ),
                 pw.SizedBox(height: 9),
@@ -160,7 +160,7 @@ class ResumePdfService {
                 ),
                 pw.SizedBox(height: 3),
                 pw.Text(
-                  'github.com/SergioRobert0  |  sergioloyola.dev',
+                  'github.com/SergioRobert0  |  sergios-dev.vercel.app',
                   style: const pw.TextStyle(color: muted, fontSize: 8.5),
                 ),
               ],
@@ -168,14 +168,46 @@ class ResumePdfService {
           ),
           sectionTitle('Perfil profissional'),
           pw.Text(
-            'Estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas, '
-            'com experiência em suporte técnico, helpdesk presencial e remoto, atendimento '
-            'ao público, orientação de usuários e desenvolvimento de soluções digitais.',
+            'Estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas. '
+            'Desenvolvo aplicações web, mobile e desktop com React, Next.js, TypeScript e Flutter, '
+            'incluindo APIs, autenticação, bancos de dados e testes automatizados. '
+            'Experiência complementar em suporte de TI.',
             style: const pw.TextStyle(
               color: muted,
               fontSize: 9.5,
               lineSpacing: 2,
             ),
+          ),
+          sectionTitle('Projetos de software'),
+          pw.Text(
+            'LoveInLoop - Plataforma full stack com autenticação, Prisma/PostgreSQL '
+            'e integração de pagamentos via webhook validado. '
+            'Next.js · TypeScript · Mercado Pago.',
+            style: const pw.TextStyle(color: muted, fontSize: 9),
+          ),
+          pw.SizedBox(height: 5),
+          pw.Text(
+            'PsicoGestão - Aplicativo desktop com APIs locais, prontuários, relatórios, '
+            'backups e testes. Next.js · Electron · SQLite · Prisma.',
+            style: const pw.TextStyle(color: muted, fontSize: 9),
+          ),
+          pw.SizedBox(height: 5),
+          pw.Text(
+            'Ajudaqui - Sistema de chamados com autenticação, autorização por perfil, '
+            'dashboards e validação de formulários. Next.js · TypeScript · PostgreSQL.',
+            style: const pw.TextStyle(color: muted, fontSize: 9),
+          ),
+          pw.SizedBox(height: 5),
+          pw.Text(
+            'ProTech - App de ensino de programação com quizzes, gamificação, '
+            'cache e notificações. Flutter · Dart · BLoC/Cubit · Firebase.',
+            style: const pw.TextStyle(color: muted, fontSize: 9),
+          ),
+          pw.SizedBox(height: 5),
+          pw.Text(
+            'Conecta Condomínio - App de solicitações e avisos com funcionamento '
+            'offline demonstrativo e Supabase em homologação. Flutter · Dart.',
+            style: const pw.TextStyle(color: muted, fontSize: 9),
           ),
           sectionTitle('Experiência profissional'),
           timelineItem(
@@ -216,12 +248,13 @@ class ResumePdfService {
             runSpacing: 6,
             children:
                 [
-                      'Suporte presencial e remoto',
-                      'Atendimento de chamados',
-                      'Orientação a usuários',
-                      'Instalação de programas',
-                      'Manutenção de computadores',
-                      'Desenvolvimento de sistemas',
+                      'React / Next.js / TypeScript',
+                      'Flutter / Dart',
+                      'APIs e autenticação',
+                      'Prisma / PostgreSQL / SQLite',
+                      'Testes automatizados',
+                      'Git/GitHub',
+                      'Suporte técnico',
                     ]
                     .map(
                       (skill) => pw.Container(
@@ -240,18 +273,6 @@ class ResumePdfService {
                       ),
                     )
                     .toList(),
-          ),
-          sectionTitle('Projetos'),
-          pw.Text(
-            'ProTech - Aplicativo e ecossistema de ferramentas para educação técnica, '
-            'com organização de conteúdos e recursos mobile.',
-            style: const pw.TextStyle(color: muted, fontSize: 9),
-          ),
-          pw.SizedBox(height: 5),
-          pw.Text(
-            'LoveInLoop - Aplicativo autoral com foco em experiência de uso, ciclos de '
-            'interação e interface mobile.',
-            style: const pw.TextStyle(color: muted, fontSize: 9),
           ),
         ],
       ),

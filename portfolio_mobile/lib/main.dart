@@ -160,7 +160,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   ),
                   const _InfoCard(
                     child: Text(
-                      'Estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas, com experiência em suporte técnico, helpdesk presencial e remoto, atendimento ao público e orientação de usuários.',
+                       'Sou estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas. Desenvolvo aplicações web, mobile e desktop com Next.js, React, TypeScript, Flutter e Dart, incluindo APIs, autenticação e bancos de dados. Minha experiência em suporte complementa a resolução de problemas e a comunicação técnica.',
                       style: TextStyle(
                         color: muted,
                         fontSize: 16,
@@ -176,26 +176,64 @@ class _PortfolioPageState extends State<PortfolioPage> {
                     icon: Icons.code_rounded,
                   ),
                   _ProjectCard(
-                    title: 'ProTech',
+                    title: 'LoveInLoop',
                     description:
-                        'Aplicativo e ecossistema de ferramentas para educação técnica, com organização de conteúdos e recursos mobile.',
-                    image: 'assets/protech.png',
+                        'Plataforma full stack de presentes virtuais, com Auth.js, Prisma/PostgreSQL, gerenciamento de fotos e integração de pagamentos com webhook validado.',
+                    image: 'assets/loveinloopprojeto.png',
                     tags: const [
-                      'Flutter',
-                      'Firebase',
-                      'Clean Architecture',
-                      'REST APIs',
+                      'Next.js',
+                      'TypeScript',
+                      'Prisma',
+                      'Mercado Pago',
                     ],
-                    onTap: () => _open('https://github.com/SergioRobert0'),
                   ),
                   const SizedBox(height: 16),
                   _ProjectCard(
-                    title: 'LoveInLoop',
+                    title: 'PsicoGestão',
                     description:
-                        'Aplicativo autoral com foco em experiência de uso, ciclos de interação e interface mobile.',
-                    image: 'assets/loveinloopprojeto.png',
-                    tags: const ['Flutter', 'Hive', 'Firebase', 'UI/UX'],
-                    onTap: () => _open('https://github.com/SergioRobert0'),
+                        'Sistema desktop em desenvolvimento para gestão psicopedagógica, com APIs locais, prontuários, exportações, backup e testes automatizados.',
+                    tags: const ['Next.js', 'Electron', 'SQLite', 'Prisma'],
+                    onTap: () => _open('https://github.com/SergioRobert0/psicogestao'),
+                  ),
+                  const SizedBox(height: 16),
+                  _ProjectCard(
+                    title: 'ProTech',
+                    description:
+                        'Aplicativo Flutter para ensino de programação com trilhas, quizzes, gamificação, persistência local e notificações.',
+                    image: 'assets/protech.png',
+                    tags: const ['Flutter', 'Dart', 'BLoC/Cubit', 'Firebase'],
+                    onTap: () => _open('https://github.com/SergioRobert0/ProTech-CTU'),
+                  ),
+                  const SizedBox(height: 16),
+                  _ProjectCard(
+                    title: 'Ajudaqui',
+                    description:
+                        'Sistema web de gestão de chamados com autenticação, controle de acesso, dashboards e APIs para dados em PostgreSQL.',
+                    tags: const ['Next.js', 'TypeScript', 'NextAuth', 'PostgreSQL'],
+                    onTap: () => _open('https://github.com/SergioRobert0/Ajudaqui'),
+                  ),
+                  const SizedBox(height: 16),
+                  _ProjectCard(
+                    title: 'Conecta Condomínio',
+                    description:
+                        'Aplicativo Flutter para solicitações, avisos e painel do síndico com cache offline. Integração Supabase em homologação.',
+                    tags: const ['Flutter', 'Dart', 'Supabase', 'Offline'],
+                  ),
+                  const SizedBox(height: 16),
+                  _ProjectCard(
+                    title: 'PontoCerto',
+                    description:
+                        'Registro de ponto para funcionário e gestor com regras de jornada, PIN com hash, bloqueio de tentativas e testes automatizados.',
+                    tags: const ['Flutter', 'Dart', 'Testes'],
+                    onTap: () => _open('https://github.com/SergioRobert0/Ponto-Certo'),
+                  ),
+                  const SizedBox(height: 16),
+                  _ProjectCard(
+                    title: 'Monstros & Tesouros',
+                    description:
+                        'Motor de jogo em Godot 4 com regras separadas, validação de ações, agente heurístico e testes em modo headless.',
+                    tags: const ['Godot', 'GDScript', 'JSON', 'Testes'],
+                    onTap: () => _open('https://github.com/SergioRobert0/Monstros-e-Tesouros-F-service-'),
                   ),
                   const SizedBox(height: 54),
                   _SectionTitle(
@@ -241,12 +279,12 @@ class _PortfolioPageState extends State<PortfolioPage> {
                   const _InfoCard(
                     child: Column(
                       children: [
-                        _Skill(name: 'Suporte presencial e remoto', value: .90),
-                        _Skill(name: 'Atendimento de chamados', value: .88),
-                        _Skill(name: 'Orientação a usuários', value: .90),
-                        _Skill(name: 'Instalação de programas', value: .86),
-                        _Skill(name: 'Manutenção de computadores', value: .82),
-                        _Skill(name: 'Desenvolvimento de sistemas', value: .78),
+                        _Skill(name: 'React, Next.js e TypeScript'),
+                        _Skill(name: 'Flutter e Dart'),
+                        _Skill(name: 'APIs e autenticação'),
+                        _Skill(name: 'Prisma, PostgreSQL e SQLite'),
+                        _Skill(name: 'Testes e versionamento Git'),
+                        _Skill(name: 'Suporte técnico'),
                       ],
                     ),
                   ),
@@ -369,7 +407,7 @@ class _Hero extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         const Text(
-          'Suporte, Helpdesk e Programador',
+          'Desenvolvedor de Software Júnior',
           textAlign: TextAlign.center,
           style: TextStyle(color: muted, fontSize: 17),
         ),
@@ -533,15 +571,15 @@ class _ProjectCard extends StatelessWidget {
   const _ProjectCard({
     required this.title,
     required this.description,
-    required this.image,
+    this.image,
     required this.tags,
-    required this.onTap,
+    this.onTap,
   });
   final String title;
   final String description;
-  final String image;
+  final String? image;
   final List<String> tags;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -555,7 +593,9 @@ class _ProjectCard extends StatelessWidget {
               height: 178,
               width: double.infinity,
               color: const Color(0xFF0A101B),
-              child: Image.asset(image, fit: BoxFit.contain),
+              child: image == null
+                  ? const Center(child: Icon(Icons.code_rounded, color: accent, size: 64))
+                  : Image.asset(image!, fit: BoxFit.contain),
             ),
           ),
           const SizedBox(height: 18),
@@ -580,8 +620,8 @@ class _ProjectCard extends StatelessWidget {
           const SizedBox(height: 8),
           TextButton.icon(
             onPressed: onTap,
-            icon: const Icon(Icons.open_in_new, size: 18),
-            label: const Text('Ver no GitHub'),
+            icon: Icon(onTap == null ? Icons.lock_outline : Icons.open_in_new, size: 18),
+            label: Text(onTap == null ? 'Repositório privado' : 'Ver no GitHub'),
           ),
         ],
       ),
@@ -650,33 +690,18 @@ class _TimelineItem extends StatelessWidget {
 }
 
 class _Skill extends StatelessWidget {
-  const _Skill({required this.name, required this.value});
+  const _Skill({required this.name});
   final String name;
-  final double value;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 17),
-      child: Column(
+      child: Row(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(name),
-              Text(
-                '${(value * 100).round()}%',
-                style: const TextStyle(color: accent),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(
-            value: value,
-            minHeight: 7,
-            borderRadius: BorderRadius.circular(10),
-            backgroundColor: Colors.white10,
-          ),
+          const Icon(Icons.check_circle_outline, color: accent, size: 19),
+          const SizedBox(width: 12),
+          Expanded(child: Text(name)),
         ],
       ),
     );

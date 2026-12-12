@@ -10,7 +10,7 @@ export function Timeline() {
       <SectionHeader
         eyebrow="Linha do tempo"
         title="Experiência, formação e evolução."
-        description="Um percurso construído entre atendimento, suporte de TI, formação técnica e graduação em Ciência da Computação."
+        description="Formação em tecnologia e experiência profissional com diagnóstico de problemas, suporte e comunicação com usuários."
       />
       <div className="relative border-l border-line pl-6 sm:pl-10">
         {timeline.map((item, index) => (

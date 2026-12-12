@@ -13,7 +13,7 @@ export default async function Home() {
     url: siteUrl,
     address: { "@type": "PostalAddress", addressRegion: "Piaui", addressCountry: "BR" },
     sameAs: [profile.linkedin, profile.github],
-    knowsAbout: ["Suporte técnico", "Helpdesk", "Atendimento de chamados", "Suporte remoto", "Desenvolvimento de sistemas"],
+    knowsAbout: ["React", "Next.js", "TypeScript", "Flutter", "Dart", "APIs REST", "PostgreSQL", "Prisma", "Testes automatizados"],
     hasPart: projects.map((project) => ({ "@type": "CreativeWork", name: project.title, description: project.description })),
   };
 

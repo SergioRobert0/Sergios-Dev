@@ -20,18 +20,24 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sergioloyola.dev"),
+  metadataBase: new URL("https://sergios-dev.vercel.app"),
   title: {
-    default: "Sérgio Roberto Loyola | Suporte e Helpdesk de TI",
+    default: "Sérgio Roberto Loyola | Desenvolvedor de Software Júnior",
     template: "%s | Sérgio Loyola",
   },
   description:
-    "Portfólio e currículo online de Sérgio Roberto de Oliveira Loyola, profissional de suporte e helpdesk de TI e estudante de Ciência da Computação.",
+    "Portfólio e currículo de Sérgio Roberto Loyola, desenvolvedor de software júnior com projetos em Next.js, React, TypeScript, Flutter, APIs e bancos de dados.",
   keywords: [
     "Sérgio Roberto Loyola",
-    "Suporte de TI",
-    "Helpdesk",
-    "Desenvolvimento de Sistemas",
+    "Desenvolvedor de Software Júnior",
+    "Desenvolvedor Full Stack Júnior",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Flutter",
+    "Dart",
+    "APIs",
+    "PostgreSQL",
     "Portfólio",
     "Currículo",
     "Piauí",
@@ -41,17 +47,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://sergioloyola.dev",
-    title: "Sérgio Roberto Loyola | Suporte e Helpdesk de TI",
+    url: "https://sergios-dev.vercel.app",
+    title: "Sérgio Roberto Loyola | Desenvolvedor de Software Júnior",
     description:
-      "Portfólio e currículo online de Sérgio Roberto Loyola, com experiência em suporte técnico e helpdesk.",
+      "Desenvolvimento web, mobile e full stack com Next.js, React, TypeScript e Flutter. Conheça projetos e código no GitHub.",
     siteName: "Portfólio de Sérgio Roberto Loyola",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sérgio Roberto Loyola | Suporte e Helpdesk de TI",
+    title: "Sérgio Roberto Loyola | Desenvolvedor de Software Júnior",
     description:
-      "Portfólio e currículo online com experiências em suporte técnico, helpdesk e desenvolvimento de sistemas.",
+      "Portfólio e currículo de desenvolvedor júnior com projetos web, mobile, APIs, bancos de dados e testes automatizados.",
   },
   icons: {
     icon: "/favicon.ico",

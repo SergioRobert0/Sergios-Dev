@@ -1,15 +1,16 @@
 import {
-  BriefcaseBusiness,
   Code2,
-  GraduationCap,
+  Database,
+  GitBranch,
   Headphones,
   Laptop,
-  Mail,
+  Layers,
   MonitorCog,
-  Palette,
-  Settings,
+  Server,
+  ShieldCheck,
+  Smartphone,
+  TestTube2,
   Users,
-  Wrench,
 } from "lucide-react";
 
 import type {
@@ -21,11 +22,11 @@ import type {
   TimelineItem,
 } from "@/types/portfolio";
 
-export const siteUrl = "https://sergioloyola.dev";
+export const siteUrl = "https://sergios-dev.vercel.app";
 
 export const profile = {
   name: "Sérgio Roberto de Oliveira Loyola",
-  role: "Suporte, Helpdesk e Programador",
+  role: "Desenvolvedor de Software Júnior | Web, Mobile e Full Stack",
   location: "Teresina – PI",
   email: "sergiorbt12@gmail.com",
   phone: "(86) 99514-4549",
@@ -36,7 +37,7 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/sérgio-roberto-oliveira-loyola-420b86255",
   image: "/assets/perfil_sergio.jpeg",
   summary:
-    "Estudante de Ciência da Computação e técnico em Desenvolvimento de Sistemas, com experiência em suporte técnico, helpdesk presencial e remoto, atendimento ao público e orientação de usuários.",
+    "Desenvolvo aplicações web, mobile e desktop com React, Next.js, TypeScript, Flutter e Dart. Meus projetos incluem APIs, autenticação, persistência de dados e testes automatizados. Estudo Ciência da Computação e tenho formação técnica em Desenvolvimento de Sistemas.",
 };
 
 export const navItems: NavItem[] = [
@@ -58,56 +59,123 @@ export const stats: Stat[] = [
 
 export const projects: Project[] = [
   {
+    title: "PsicoGestão",
+    slug: "psicogestao",
+    description:
+      "Aplicativo desktop para gestão psicopedagógica com APIs locais, prontuários e relatórios PDF/DOCX/XLSX. Estruturei migrações SQLite, validação de anexos e backups criptografados com verificação de integridade e restauração. O banco ativo ainda requer criptografia em repouso.",
+    image: "/assets/project-psicogestao.svg",
+    images: [],
+    technologies: ["Next.js", "TypeScript", "Electron", "SQLite", "Prisma", "Testes"],
+    github: "https://github.com/SergioRobert0/psicogestao",
+    demo: "",
+  },
+  {
+    title: "Ajudaqui",
+    slug: "ajudaqui",
+    description:
+      "Sistema web de chamados com dashboards administrativos, filtros e gerenciamento de usuários. Implementei autenticação por credenciais, proteção de rotas por perfil, validação de formulários e persistência em PostgreSQL com Prisma.",
+    image: "/assets/project-ajudaaqui.svg",
+    images: [],
+    technologies: ["Next.js", "TypeScript", "NextAuth", "Prisma", "PostgreSQL"],
+    github: "https://github.com/SergioRobert0/Ajudaqui",
+    demo: "",
+  },
+  {
     title: "ProTech",
     slug: "protech",
     description:
-      "Aplicativo e ecossistema de ferramentas para educação técnica, com organização de conteúdos e recursos mobile.",
+      "Aplicativo Flutter de ensino de programação com trilhas, quizzes e gamificação por XP. Desenvolvi atividades com execução didática de Python, estado com BLoC/Cubit, persistência local e notificações Firebase. Inclui testes de regras e fluxos de interface.",
     image: "/assets/protech.png",
-    images: [
-      "/assets/project-protech-dashboard.svg",
-      "/assets/project-protech-mobile.svg",
-    ],
-    technologies: ["Flutter", "Firebase", "Clean Architecture", "REST APIs"],
-    github: "https://github.com/SergioRobert0",
-    demo: "#contato",
+    images: ["/assets/project-protech-dashboard.svg", "/assets/project-protech-mobile.svg"],
+    technologies: ["Flutter", "Dart", "BLoC/Cubit", "Hive", "Firebase Messaging"],
+    github: "https://github.com/SergioRobert0/ProTech-CTU",
+    demo: "",
   },
   {
     title: "LoveInLoop",
     slug: "loveinloop",
     description:
-      "Plataforma web para criar presentes virtuais personalizados com fotos, música, compartilhamento público e fluxo de pagamento.",
+      "Plataforma full stack de presentes digitais com autenticação Auth.js, fotos, rascunhos e Prisma/PostgreSQL. Integrei checkout Mercado Pago e um webhook que valida assinatura e valores antes de atualizar o pagamento e a publicação em transação.",
     image: "/assets/loveinloopprojeto.png",
     imageFit: "contain",
     images: [
       "/assets/project-loveinloop-mobile.svg",
       "/assets/project-loveinloop-flow.svg",
     ],
-    technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Mercado Pago"],
-    github: "https://github.com/SergioRobert0",
-    demo: "#contato",
+    technologies: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Mercado Pago"],
+    github: "https://github.com/SergioRobert0/web-loveinloop",
+    privateCode: true,
+    demo: "",
+  },
+  {
+    title: "Conecta Condomínio",
+    slug: "conecta-condominio",
+    description:
+      "Aplicativo Flutter de gestão condominial com painel do síndico, solicitações, avisos e cache local para consultas offline. Integração com Supabase e políticas de acesso em fase de homologação.",
+    image: "/assets/project-conecta.svg",
+    images: [],
+    technologies: ["Flutter", "Dart", "Supabase", "Cache offline"],
+    demo: "",
+  },
+  {
+    title: "PontoCerto",
+    slug: "ponto-certo",
+    description:
+      "Aplicativo Flutter de registro de ponto com fluxos de funcionário e gestor. Implementei regras de jornada, cálculo de horas, persistência local, PIN com hash e bloqueio após tentativas inválidas, com testes automatizados dessas regras.",
+    image: "/assets/project-pontocerto.svg",
+    images: [],
+    technologies: ["Flutter", "Dart", "SharedPreferences", "Testes"],
+    github: "https://github.com/SergioRobert0/Ponto-Certo",
+    demo: "",
+  },
+  {
+    title: "Monstros & Tesouros",
+    slug: "monstros-e-tesouros",
+    description:
+      "Motor de jogo em Godot 4 com domínio, regras e aplicação separados. Implementa estados de partida, validação de ações e agente heurístico inicial. Possui testes unitários, testes de integração e estrutura de simulação headless em desenvolvimento.",
+    image: "/assets/project-monstros.svg",
+    images: [],
+    technologies: ["Godot 4", "GDScript", "Arquitetura em camadas", "JSON", "Testes"],
+    github: "https://github.com/SergioRobert0/Monstros-e-Tesouros-F-service-",
+    demo: "",
   },
 ];
 
 export const resumeProjects = [
   {
+    title: "PsicoGestão",
+    concept: "Aplicativo desktop com APIs locais, prontuários, relatórios PDF/DOCX/XLSX, backups criptografados e testes automatizados.",
+    technologies: "Next.js · Electron · TypeScript · SQLite · Prisma",
+  },
+  {
+    title: "Ajudaqui",
+    concept: "Gestão web de chamados com autenticação por perfil, rotas protegidas, dashboards, validação e banco relacional.",
+    technologies: "Next.js · React · TypeScript · NextAuth · Prisma · PostgreSQL",
+  },
+  {
     title: "ProTech",
-    concept: "App educacional para ensino de lógica de programação com quizzes, gamificação, progresso e recursos Android.",
-    technologies: "Flutter · Dart · BLoC/Cubit · Hive · Firebase · Clean Architecture",
+    concept: "App educacional com quizzes, gamificação, progresso, persistência local e notificações.",
+    technologies: "Flutter · Dart · BLoC/Cubit · Hive · Firebase Messaging",
   },
   {
     title: "LoveInLoop",
-    concept: "Plataforma web de presentes virtuais personalizados com mídia, publicação e pagamentos online.",
-    technologies: "Next.js · React · TypeScript · Prisma · PostgreSQL · Supabase · Mercado Pago",
+    concept: "Plataforma full stack com autenticação, Prisma/PostgreSQL e integração de pagamentos via webhook validado.",
+    technologies: "Next.js · React · TypeScript · Prisma · PostgreSQL · Mercado Pago",
   },
   {
     title: "Conecta Condomínio",
-    concept: "Aplicativo para gestão condominial com perfis de morador e síndico, solicitações, avisos, cache e uso offline.",
-    technologies: "Flutter · Dart · arquitetura em camadas · persistência local · gestão de estado",
+    concept: "App de gestão condominial com solicitações, avisos e cache offline. Integração Supabase em homologação.",
+    technologies: "Flutter · Dart · Supabase · Cache offline",
   },
   {
-    title: "Clínica Médica",
-    concept: "Sistema acadêmico para organização de rotinas e informações de uma clínica, desenvolvido com arquitetura web MVC.",
-    technologies: "Ruby · Ruby on Rails · MVC · banco de dados relacional",
+    title: "PontoCerto",
+    concept: "Registro de jornada com fluxos de funcionário e gestor, PIN com hash, bloqueio após tentativas inválidas e testes.",
+    technologies: "Flutter · Dart · SharedPreferences · Testes",
+  },
+  {
+    title: "Monstros & Tesouros",
+    concept: "Motor de jogo em camadas com regras, IA heurística, testes automatizados e simulador headless em desenvolvimento.",
+    technologies: "Godot 4 · GDScript · JSON · Testes",
   },
 ];
 
@@ -156,30 +224,36 @@ export const timeline: TimelineItem[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Suporte de TI",
+    title: "Front-end web",
     skills: [
-      { name: "Suporte presencial e remoto", level: 90, icon: Headphones },
-      { name: "Atendimento de chamados", level: 88, icon: BriefcaseBusiness },
-      { name: "Orientação a usuários", level: 90, icon: Users },
-      { name: "Configuração de equipamentos", level: 84, icon: MonitorCog },
+      { name: "React e Next.js", icon: Code2, evidence: "PsicoGestão · Ajudaqui", evidenceUrl: "https://github.com/SergioRobert0/Ajudaqui" },
+      { name: "TypeScript e JavaScript", icon: Laptop, evidence: "PsicoGestão · Ajudaqui", evidenceUrl: "https://github.com/SergioRobert0/psicogestao" },
+      { name: "Componentes e interfaces responsivas", icon: Layers, evidence: "Ajudaqui · Portfólio", evidenceUrl: "https://github.com/SergioRobert0/Ajudaqui" },
     ],
   },
   {
-    title: "Sistemas e ferramentas",
+    title: "Back-end e dados",
     skills: [
-      { name: "Manutenção de computadores", level: 82, icon: Wrench },
-      { name: "Instalação de programas", level: 86, icon: Settings },
-      { name: "Microsoft Word 2019", level: 82, icon: Laptop },
-      { name: "Microsoft Excel 2019", level: 78, icon: Laptop },
+      { name: "APIs e integrações HTTP", icon: Server, evidence: "Ajudaqui · PsicoGestão", evidenceUrl: "https://github.com/SergioRobert0/Ajudaqui" },
+      { name: "Prisma, PostgreSQL e SQLite", icon: Database, evidence: "Ajudaqui · PsicoGestão", evidenceUrl: "https://github.com/SergioRobert0/psicogestao" },
+      { name: "Autenticação e autorização", icon: ShieldCheck, evidence: "Ajudaqui", evidenceUrl: "https://github.com/SergioRobert0/Ajudaqui" },
     ],
   },
   {
-    title: "Desenvolvimento",
+    title: "Mobile e qualidade",
     skills: [
-      { name: "Desenvolvimento de sistemas", level: 78, icon: Code2 },
-      { name: "Adobe Photoshop", level: 70, icon: Palette },
-      { name: "Fundamentos de computação", level: 78, icon: GraduationCap },
-      { name: "Comunicação técnica", level: 88, icon: Mail },
+      { name: "Flutter e Dart", icon: Smartphone, evidence: "ProTech · PontoCerto", evidenceUrl: "https://github.com/SergioRobert0/ProTech-CTU" },
+      { name: "Gerenciamento de estado e cache", icon: Layers, evidence: "ProTech · PontoCerto", evidenceUrl: "https://github.com/SergioRobert0/Ponto-Certo" },
+      { name: "Testes automatizados e Git", icon: TestTube2, evidence: "PsicoGestão · ProTech · PontoCerto", evidenceUrl: "https://github.com/SergioRobert0/psicogestao" },
+    ],
+  },
+  {
+    title: "Experiência complementar",
+    skills: [
+      { name: "Helpdesk e suporte remoto", icon: Headphones },
+      { name: "Diagnóstico e resolução de problemas", icon: MonitorCog },
+      { name: "Atendimento e comunicação", icon: Users },
+      { name: "Documentação de processos técnicos", icon: GitBranch },
     ],
   },
 ];
@@ -212,16 +286,7 @@ export const certificates: Certificate[] = [
 ];
 
 export const techStack = [
-  "Suporte técnico",
-  "Helpdesk",
-  "Atendimento de chamados",
-  "Suporte remoto",
-  "Manutenção de computadores",
-  "Instalação de programas",
-  "Configuração de periféricos",
-  "Microsoft Word 2019",
-  "Microsoft Excel 2019",
-  "Adobe Photoshop",
-  "Desenvolvimento de sistemas",
-  "Linguagem R",
+  "React", "Next.js", "TypeScript", "JavaScript", "Flutter", "Dart",
+  "APIs REST", "Prisma", "PostgreSQL", "SQLite", "Auth.js",
+  "Firebase Messaging", "Electron", "Testes automatizados", "Git/GitHub",
 ];

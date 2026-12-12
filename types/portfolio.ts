@@ -19,7 +19,8 @@ export type Project = {
   imageFit?: "cover" | "contain";
   images: string[];
   technologies: string[];
-  github: string;
+  github?: string;
+  privateCode?: boolean;
   demo: string;
 };
 
@@ -46,8 +47,9 @@ export type TimelineItem = {
 
 export type Skill = {
   name: string;
-  level: number;
   icon: LucideIcon;
+  evidence?: string;
+  evidenceUrl?: string;
 };
 
 export type SkillCategory = {

@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import { Reveal } from "@/components/Motion";
 import { SectionHeader } from "@/components/SectionHeader";
 import { skillCategories } from "@/constants/portfolio";
@@ -11,8 +7,8 @@ export function Skills() {
     <section id="habilidades" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
       <SectionHeader
         eyebrow="Habilidades"
-        title="Suporte, sistemas e atendimento."
-        description="Competências organizadas por área de atuação, com níveis relativos de domínio e frequência de uso."
+        title="Tecnologias aplicadas em projetos."
+        description="Competências demonstradas em aplicações web, mobile e desktop publicadas no GitHub."
       />
       <div className="grid gap-px overflow-hidden border border-line bg-line lg:grid-cols-2">
         {skillCategories.map((category, index) => (
@@ -33,19 +29,13 @@ export function Skills() {
                           </span>
                           <span className="text-sm font-medium leading-5 sm:text-base">{skill.name}</span>
                         </div>
-                        <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                          {skill.level}%
-                        </span>
                       </div>
-                      <div className="h-2 overflow-hidden bg-background">
-                        <motion.div
-                          className="h-full bg-brand"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 1, ease: "easeOut" }}
-                        />
-                      </div>
+                      {skill.evidence && (
+                        <p className="pl-[52px] font-mono text-[11px] leading-5 tracking-[0.03em] text-muted-foreground">
+                          Aplicado em {skill.evidence}
+                          {skill.evidenceUrl && <a href={skill.evidenceUrl} target="_blank" rel="noreferrer" className="ml-2 underline decoration-line underline-offset-4 transition hover:text-brand" aria-label={`Ver código que demonstra ${skill.name}`}>Ver código</a>}
+                        </p>
+                      )}
                     </div>
                   );
                 })}
